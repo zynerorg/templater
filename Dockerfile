@@ -16,6 +16,8 @@ RUN cargo chef cook --release --recipe-path recipe.json --target x86_64-unknown-
 
 FROM cooker AS builder
 COPY . .
+ARG TEMPLATER_VERSION
+ENV TEMPLATER_VERSION=$TEMPLATER_VERSION
 RUN cargo build --release --target x86_64-unknown-linux-musl
 
 

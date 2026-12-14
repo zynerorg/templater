@@ -23,6 +23,13 @@ use crate::data::AddressMain;
 
 mod data;
 
+fn version() -> &'static str {
+    match option_env!("TEMPLATER_VERSION") {
+        Some(version) if !version.is_empty() => version,
+        _ => env!("CARGO_PKG_VERSION"),
+    }
+}
+
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize, Args)]
 #[serde(deny_unknown_fields)]
 pub struct Netbox {
@@ -65,11 +72,7 @@ impl NetboxClient {
         headers.insert(AUTHORIZATION, auth);
 
         let client = Client::builder()
-            .user_agent(format!(
-                "{}/{}",
-                env!("CARGO_PKG_NAME"),
-                env!("CARGO_PKG_VERSION")
-            ))
+            .user_agent(format!("{}/{}", env!("CARGO_PKG_NAME"), version()))
             .default_headers(headers)
             .build()?;
 
